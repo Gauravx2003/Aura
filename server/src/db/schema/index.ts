@@ -307,3 +307,36 @@ export const InsightResponseSchema = z.object({
 });
 
 export type ValidatedInsightResponse = z.infer<typeof InsightResponseSchema>;
+
+const GOAL_UNITS = ['days', 'minutes', 'hours', 'times', 'sessions'] as const;
+const CATEGORIES = ['consistency', 'improvement', 'recovery', 'new_habit'] as const;
+const DATA_QUALITY = ['strong', 'moderate', 'weak'] as const;
+
+const RawGoalSuggestionSchema = z.object({
+  title: z.string().min(3).max(60),
+  description: z.string().min(10).max(300),
+  targetValue: z.number().int().min(1).max(999),
+  unit: z.enum(GOAL_UNITS),
+  rationale: z.string().min(10).max(250),
+  confidenceScore: z.number().min(0).max(1),
+  linkedHabitId: z.string().uuid().nullable(),
+  category: z.enum(CATEGORIES),
+});
+
+export const GoalSuggestionResponseSchema = z.object({
+  suggestions: z.array(RawGoalSuggestionSchema).min(1).max(4),
+  analysisNote: z.string().min(10).max(400),
+  dataQuality: z.enum(DATA_QUALITY),
+});
+
+export const AcceptSuggestionSchema = z.object({
+  suggestionId: z.string().uuid('Invalid suggestionId'),
+  overrides: z.object({
+    title:            z.string().min(1).max(60).optional(),
+    targetValue:      z.number().int().min(1).optional(),
+  }).optional(),
+});
+
+export type ValidatedGoalSuggestionResponse = z.infer<typeof GoalSuggestionResponseSchema>;
+export type AcceptSuggestionInput = z.infer<typeof AcceptSuggestionSchema>;
+ 

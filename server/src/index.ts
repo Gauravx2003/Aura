@@ -13,6 +13,7 @@ import habitRoutes from './features/habits/habitRoutes.js';
 import importantDayRoutes from './features/importantDays/importantDays.routes.js';
 import insightsRoutes from './features/insights/insights.routes.js';
 import { startInsightScheduler } from './jobs/insightCron.js';
+import goalsSuggestionsRoutes from './features/goalSuggestions/goalsSuggestions.routes.js';
 
 dotenv.config();
 
@@ -45,6 +46,7 @@ app.use('/api/goals',goalsRoutes);
 app.use('/api/habits', habitRoutes);
 app.use('/api/impdate',importantDayRoutes);
 app.use('/api/insights',insightsRoutes);
+app.use('/api/goals', goalsSuggestionsRoutes);
 
 // Example of a Protected Routing Channel (Will be used for logs, goals, habits)
 app.get('/api/protected-test', authenticateToken, (req: AuthenticatedRequest, res) => {
