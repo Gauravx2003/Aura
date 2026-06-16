@@ -1,0 +1,17 @@
+version: "3.8"
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: aura-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+      POSTGRES_DB: aura_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - aura_postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  aura_postgres_data:

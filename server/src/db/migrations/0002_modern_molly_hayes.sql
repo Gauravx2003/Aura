@@ -1,0 +1,1 @@
+ALTER TYPE "public"."important_day_label" ADD VALUE 'education';

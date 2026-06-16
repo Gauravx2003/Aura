@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1781085782024,
+      "tag": "0000_rainy_fixer",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1781157586675,
+      "tag": "0001_certain_blindfold",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1781239668059,
+      "tag": "0002_modern_molly_hayes",
+      "breakpoints": true
+    }
+  ]
+}
